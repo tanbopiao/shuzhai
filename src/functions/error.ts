@@ -1,9 +1,7 @@
 export function errorToString(error: unknown): string {
   if (error instanceof Error) {
-    return error.message;
-  } else if (typeof error === "string") {
-    return error;
+    return error.toString();
   } else {
-    return `Unhandled error type: ${String(error)}`;
+    return String(error);
   }
 }
