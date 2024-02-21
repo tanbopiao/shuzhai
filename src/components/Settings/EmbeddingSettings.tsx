@@ -1,19 +1,15 @@
-import React, { useState, useEffect, ReactNode } from "react";
+import React, { useState, useEffect } from "react";
 import CustomSelect from "../Generic/Select";
 
 interface EmbeddingModelManagerProps {
   userHasCompleted?: (completed: boolean) => void;
   handleUserHasChangedModel?: (bool: boolean) => void;
   userTriedToSubmit?: boolean;
-  children?: ReactNode; // Define children prop
-  childrenBelowDropdown?: ReactNode;
 }
-const EmbeddingModelManager: React.FC<EmbeddingModelManagerProps> = ({
+const EmbeddingModelSettings: React.FC<EmbeddingModelManagerProps> = ({
   userHasCompleted,
   handleUserHasChangedModel,
   userTriedToSubmit,
-  children,
-  childrenBelowDropdown,
 }) => {
   const [currentError, setCurrentError] = useState<string>("");
   const modelRepos = [
@@ -68,13 +64,23 @@ const EmbeddingModelManager: React.FC<EmbeddingModelManagerProps> = ({
 
   return (
     <div className="w-full bg-gray-800 rounded">
-      {children}
+      <h2 className="text-2xl font-semibold mb-0 text-white">
+        Embedding Model
+      </h2>{" "}
+      <p className="mt-5 text-gray-100">
+        If you change this, your files will be re-indexed:
+      </p>{" "}
       <CustomSelect
         options={modelRepos}
         value={selectedModel}
         onChange={handleChangeOnModelSelect}
       />
-      {childrenBelowDropdown}
+      <p className=" text-gray-100 text-xs">
+        <i>
+          If you notice some lag in the editor it is likely because you chose
+          too large of a model...
+        </i>
+      </p>{" "}
       {userTriedToSubmit && !selectedModel && (
         <p className="text-red-500 text-sm mt-1">{currentError}</p>
       )}
@@ -82,4 +88,4 @@ const EmbeddingModelManager: React.FC<EmbeddingModelManagerProps> = ({
   );
 };
 
-export default EmbeddingModelManager;
+export default EmbeddingModelSettings;
