@@ -14,7 +14,7 @@ interface RenameNoteModalProps {
   isOpen: boolean;
   fullNoteName: string;
   onClose: () => void;
-  renameNote: (props: RenameNoteFuncProps) => void;
+  renameNote: (props: RenameNoteFuncProps) => Promise<void>;
 }
 
 const RenameNoteModal: React.FC<RenameNoteModalProps> = ({
@@ -60,7 +60,7 @@ const RenameNoteModal: React.FC<RenameNoteModalProps> = ({
       }
 
       // get full path of note
-      renameNote({
+      await renameNote({
         path: `${initialNotePathPrefix}/${trimmedInitialNoteName}.${fileExtension}`,
         newNoteName: `${initialNotePathPrefix}/${noteName}.${fileExtension}`,
       });
