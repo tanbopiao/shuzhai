@@ -3,7 +3,7 @@ import { LLMSessionService } from "../Types";
 import { Tiktoken, TiktokenModel, encodingForModel } from "js-tiktoken";
 import {
   LLMGenerationParameters,
-  OpenAILLMConfig,
+  LLMConfig,
 } from "electron/main/Store/storeConfig";
 
 import {
@@ -34,7 +34,7 @@ export class OpenAIModelSessionService implements LLMSessionService {
 
   async response(
     modelName: string,
-    modelConfig: OpenAILLMConfig,
+    modelConfig: LLMConfig,
     messageHistory: ChatCompletionMessageParam[],
     isJSONMode: boolean,
     generationParams?: LLMGenerationParameters
@@ -58,7 +58,7 @@ export class OpenAIModelSessionService implements LLMSessionService {
 
   async streamingResponse(
     modelName: string,
-    modelConfig: OpenAILLMConfig,
+    modelConfig: LLMConfig,
     isJSONMode: boolean,
     messageHistory: ChatMessageToDisplay[],
     handleChunk: (chunk: ChatCompletionChunk) => void,
