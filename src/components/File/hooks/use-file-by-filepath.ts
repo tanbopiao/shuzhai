@@ -24,6 +24,10 @@ import {
   removeFileExtension,
 } from "@/functions/strings";
 import "../tiptap.scss";
+import {
+  ShowMarkdownOnFocus,
+  CustomHeading,
+} from "@/components/Editor/ShowMarkdownOnFocus";
 
 export const useFileByFilepath = () => {
   const [currentlyOpenedFilePath, setCurrentlyOpenedFilePath] = useState<
@@ -44,6 +48,7 @@ export const useFileByFilepath = () => {
     text: "",
     position: null,
   });
+  const [displayMarkdown, setDisplayMarkdown] = useState<boolean>(false);
 
   const setFileNodeToBeRenamed = async (filePath: string) => {
     const isDirectory = await window.files.isDirectory(filePath);
@@ -114,6 +119,25 @@ export const useFileByFilepath = () => {
     setSuggestionsState(suggState);
   };
 
+  // Check if we should display markdown or not
+  useEffect(() => {
+    const handleInitialStartup = async () => {
+      const isMarkdownSet = await window.electronStore.getDisplayMarkdown();
+      setDisplayMarkdown(isMarkdownSet);
+    };
+
+    // Even listener
+    const handleChangeMarkdown = (isMarkdownSet) => {
+      setDisplayMarkdown(isMarkdownSet);
+    };
+
+    handleInitialStartup();
+    window.ipcRenderer.receive(
+      "display-markdown-changed",
+      handleChangeMarkdown
+    );
+  }, []);
+
   const editor = useEditor({
     autofocus: true,
 
@@ -134,9 +158,9 @@ export const useFileByFilepath = () => {
       TaskList,
       TextStyle,
       SearchAndReplace.configure({
-       searchResultClass: "bg-yellow-400",
-       caseSensitive: false,
-       disableRegex: false,
+        searchResultClass: "bg-yellow-400",
+        caseSensitive: false,
+        disableRegex: false,
       }),
       Markdown.configure({
         html: true, // Allow HTML input/output
@@ -156,6 +180,12 @@ export const useFileByFilepath = () => {
         linkOnPaste: true,
         openOnClick: true,
       }),
+      displayMarkdown ? ShowMarkdownOnFocus : null,
+      displayMarkdown
+        ? CustomHeading.configure({
+            levels: [1, 2, 3, 4, 5, 6],
+          })
+        : null,
       BacklinkExtension(
         openRelativePathRef,
         handleSuggestionsStateWithEventCapture
