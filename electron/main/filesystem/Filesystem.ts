@@ -5,13 +5,13 @@ import * as path from "path";
 import chokidar from "chokidar";
 import { BrowserWindow } from "electron";
 
-import { LanceDBTableWrapper } from "../vectorDatabase/LanceTableWrapper";
+import { LanceDBTableWrapper } from "../vector-database/lanceTableWrapper";
 import {
   addFileTreeToDBTable,
   removeFileTreeFromDBTable,
-} from "../vectorDatabase/TableHelperFunctions";
+} from "../vector-database/tableHelperFunctions";
 
-import { FileInfo, FileInfoTree, isFileNodeDirectory } from "./Types";
+import { FileInfo, FileInfoTree, isFileNodeDirectory } from "./types";
 
 export const markdownExtensions = [
   ".md",
