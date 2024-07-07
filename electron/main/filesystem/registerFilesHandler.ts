@@ -11,7 +11,7 @@ import {
   PromptWithContextLimit,
 } from "../llm/contextLimit";
 import { getLLMConfig } from "../llm/llmConfig";
-import { ollamaService, openAISession } from "../llm/llmSessionHandlers";
+import { ollamaService, openAISession } from "../llm/ipcHandlers";
 import { addExtensionToFilenameIfNoExtensionPresent } from "../path/path";
 import { DBEntry } from "../vector-database/schema";
 import {
