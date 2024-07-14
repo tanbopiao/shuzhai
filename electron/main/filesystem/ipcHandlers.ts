@@ -43,7 +43,7 @@ export const registerFileHandlers = (
 ) => {
   ipcMain.handle(
     "get-files-tree-for-window",
-    (event): FileInfoTree => {
+    async (event): Promise<FileInfoTree> => {
       const directoryPath = windowsManager.getVaultDirectoryForWinContents(
         event.sender
       );
@@ -56,23 +56,26 @@ export const registerFileHandlers = (
 
   ipcMain.handle(
     "read-file",
-    (event, filePath: string): string => {
+    async (event, filePath: string): Promise<string> => {
       return fs.readFileSync(filePath, "utf-8");
     }
   );
 
-  ipcMain.handle("check-file-exists", async (event, filePath: string) => {
+  ipcMain.handle("check-file-exists", async (event, filePath) => {
     try {
+      // Attempt to access the file to check existence
       await fs.promises.access(filePath, fs.constants.F_OK);
+      // If access is successful, return true
       return true;
     } catch (error) {
+      // If an error occurs (e.g., file doesn't exist), return false
       return false;
     }
   });
 
   ipcMain.handle(
     "delete-file",
-    (event, filePath: string): void => {
+    async (event, filePath: string): Promise<void> => {
       console.log("Deleting file", filePath);
       fs.stat(filePath, async (err, stats) => {
         if (err) {
@@ -120,7 +123,7 @@ export const registerFileHandlers = (
 
   ipcMain.handle(
     "write-file",
-    (event, writeFileProps: WriteFileProps) => {
+    async (event, writeFileProps: WriteFileProps) => {
       if (!fs.existsSync(path.dirname(writeFileProps.filePath))) {
         fs.mkdirSync(path.dirname(writeFileProps.filePath), {
           recursive: true,
@@ -140,14 +143,14 @@ export const registerFileHandlers = (
 
   ipcMain.handle(
     "rename-file-recursive",
-    (event, renameFileProps: RenameFileProps) => {
+    async (event, renameFileProps: RenameFileProps) => {
       const windowInfo = windowsManager.getWindowInfoForContents(event.sender);
 
       if (!windowInfo) {
         throw new Error("Window info not found.");
       }
 
-      windowsManager.watcher?.unwatch(windowInfo.vaultDirectoryForWindow);
+      windowsManager.watcher?.unwatch(windowInfo?.vaultDirectoryForWindow);
 
       if (process.platform == "win32") {
         windowsManager.watcher?.close().then(() => {
@@ -184,7 +187,7 @@ export const registerFileHandlers = (
               throw err;
             }
             // Re-watch the vault directory after renaming
-            windowsManager.watcher?.add(windowInfo.vaultDirectoryForWindow);
+            windowsManager.watcher?.add(windowInfo?.vaultDirectoryForWindow);
           }
         );
       }
@@ -208,14 +211,14 @@ export const registerFileHandlers = (
 
   ipcMain.handle(
     "create-file",
-    (event, filePath: string, content: string): void => {
+    async (event, filePath: string, content: string): Promise<void> => {
       createFileRecursive(filePath, content, "utf-8");
     }
   );
 
   ipcMain.handle(
     "create-directory",
-    (event, dirPath: string): void => {
+    async (event, dirPath: string): Promise<void> => {
       console.log("Creating directory", dirPath);
 
       const mkdirRecursiveSync = (dirPath: string) => {
@@ -238,7 +241,7 @@ export const registerFileHandlers = (
 
   ipcMain.handle(
     "move-file-or-dir",
-    (event, sourcePath: string, destinationPath: string) => {
+    async (event, sourcePath: string, destinationPath: string) => {
       const windowInfo = windowsManager.getWindowInfoForContents(event.sender);
       if (!windowInfo) {
         throw new Error("Window info not found.");
@@ -421,7 +424,7 @@ export const registerFileHandlers = (
     }
   });
 
-  ipcMain.handle("open-file-dialog", async (event, extensions?: string[]) => {
+  ipcMain.handle("open-file-dialog", async (event, extensions) => {
     const filters =
       extensions && extensions.length > 0
         ? [{ name: "Files", extensions }]
