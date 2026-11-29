@@ -1,0 +1,37 @@
+# 书斋 Shuzhai
+
+> 书斋 — community preservation fork of reor (legacy-compatibility maintenance)
+
+## About
+
+- Upstream project: https://github.com/reorproject/reor
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: AGPL-3.0 (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- build/
+- docs/
+- electron/
+- public/
+- scripts/
+- shared/
+- src/
+
+## Key files
+- .containerignore
+- .eslintignore
+- .eslintrc.js
+- .gitattributes
+- .gitignore
+- .npmrc
+- .prettierrc
+- ACKNOWLEDGMENTS.md
+- Containerfile
+- LICENSE
